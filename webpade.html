@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase — E-Commerce Portal</title>
+
+<style>
+/* ======== THEME VARIABLES ======== */
+:root {
+  --bg-dark: #0d0d10;
+  --bubble: rgba(255, 255, 255, 0.06);
+  --accent: #3b82f6;
+  --accent2: #8b5cf6;
+  --text-light: #f5f5f7;
+  --text-dim: #a1a1aa;
+  --error: #ff4d4d;
+  --radius: 22px;
+}
+
+/* ======== GLOBAL STYLES ======== */
+body {
+  margin: 0;
+  font-family: "SF Pro Display", "Poppins", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+h1, h2 {
+  font-weight: 600;
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  border: none;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+}
+
+/* ======== LOGIN PAGE ======== */
+#login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: radial-gradient(circle at 30% 30%, #1f2937 0%, #0d0d10 100%);
+}
+
+.login-box {
+  background: var(--bubble);
+  backdrop-filter: blur(40px);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 1s ease;
+}
+.login-box h1 {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+}
+input {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  outline: none;
+  transition: 0.2s;
+}
+input:focus {
+  border-color: var(--accent);
+}
+.error {
+  color: var(--error);
+  font-size: 0.9em;
+}
+
+/* ======== MAIN PORTAL ======== */
+#portal {
+  display: none;
+  animation: fadeIn 0.8s ease;
+}
+
+/* HEADER */
+header {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(30px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+header h2 {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+nav a {
+  color: var(--text-light);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+nav a:hover {
+  color: var(--accent);
+}
+
+/* CONTENT */
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+section {
+  background: var(--bubble);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, background 0.3s;
+}
+section:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.08);
+}
+section h3 {
+  color: var(--accent);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 0.5rem;
+}
+
+/* PRODUCTS GRID */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+.product {
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.product:hover {
+  background: rgba(255,255,255,0.09);
+}
+.product img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+/* FOOTER */
+footer {
+  background: rgba(255,255,255,0.06);
+  text-align: center;
+  padding: 1rem;
+  color: var(--text-dim);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px 20px 0 0;
+  font-size: 0.9rem;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<!-- ===== LOGIN PAGE ===== -->
+<div id="login-page">
+  <div class="login-box">
+    <h1>ShopEase Login</h1>
+    <form onsubmit="return loginUser()">
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+      <div class="error" id="loginError"></div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MAIN PORTAL ===== -->
+<div id="portal">
+  <header>
+    <h2>ShopEase</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#orders">Orders</a>
+      <a href="#wishlist">Wishlist</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#care">Customer Care</a>
+      <a href="#reporting">Reporting</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section id="home">
+      <h3>Welcome to ShopEase</h3>
+      <p>Experience a minimal and elegant shopping interface designed to make online purchasing effortless and luxurious.</p>
+    </section>
+
+    <section id="products">
+      <h3>Product Items</h3>
+      <div class="products">
+        <div class="product">
+          <img src="https://via.placeholder.com/250x160.png?text=Headphones">
+          <h4>Wireless Headphones</h4>
+          <p>₹1,999</p>
+          <button>Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="https://via.placeholder.com/250x160.png?text=Smartwatch">
+          <h4>Smartwatch</h4>
+          <p>₹2,499</p>
+          <button>Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="https://via.placeholder.com/250x160.png?text=Backpack">
+          <h4>Travel Backpack</h4>
+          <p>₹899</p>
+          <button>Add to Wishlist</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="orders">
+      <h3>Orders List</h3>
+      <ul>
+        <li>Order #1023 — Smartwatch — Shipped</li>
+        <li>Order #1022 — Backpack — Delivered</li>
+      </ul>
+    </section>
+
+    <section id="wishlist">
+      <h3>Wishlist</h3>
+      <ul>
+        <li>Wireless Earbuds</li>
+        <li>Power Bank</li>
+        <li>Running Shoes</li>
+      </ul>
+    </section>
+
+    <section id="reviews">
+      <h3>Comments & Reviews</h3>
+      <p>⭐⭐⭐⭐⭐ — “Amazing interface, feels like iOS!”</p>
+      <p>⭐⭐⭐⭐ — “Smooth and clean experience.”</p>
+    </section>
+
+    <section id="care">
+      <h3>Customer Care</h3>
+      <p>Email: support@shopease.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>We’re here to assist you 24/7.</p>
+    </section>
+
+    <section id="reporting">
+      <h3>Report an Issue</h3>
+      <form onsubmit="return submitReport()">
+        <input type="text" id="issue" placeholder="Describe your issue...">
+        <div class="error" id="repError"></div>
+        <button type="submit">Submit Report</button>
+      </form>
+    </section>
+
+    <section id="about">
+      <h3>About Us</h3>
+      <p>ShopEase is an aesthetic e-commerce demo built to mimic Apple’s elegant bubble interface — minimal, sleek, and intuitive.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 ShopEase • Designed for elegance</p>
+  </footer>
+</div>
+
+<script>
+function loginUser() {
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("password").value.trim();
+  const err = document.getElementById("loginError");
+  err.textContent = "";
+
+  if (!email || !pass) {
+    err.textContent = "Please enter both email and password.";
+    return false;
+  }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    err.textContent = "Invalid email format.";
+    return false;
+  }
+  if (pass.length < 6) {
+    err.textContent = "Password must be at least 6 characters.";
+    return false;
+  }
+
+  // Simulate login
+  document.getElementById("login-page").style.display = "none";
+  document.getElementById("portal").style.display = "block";
+  window.scrollTo(0, 0);
+  return false;
+}
+
+function submitReport() {
+  const issue = document.getElementById("issue").value.trim();
+  const repError = document.getElementById("repError");
+  repError.textContent = "";
+  if (!issue) {
+    repError.textContent = "Please describe your issue.";
+    return false;
+  }
+  alert("Report submitted successfully!");
+  document.getElementById("issue").value = "";
+  return false;
+}
+</script>
+</body>
+</html>
